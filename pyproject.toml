@@ -1,0 +1,60 @@
+# PEP 518 - Specifying Minimum Build System Requirements for Python Projects
+# This standard defines how Python projects declare their build dependencies.
+# It introduced the pyproject.toml file format to replace setup.py for build configuration.
+# PEP 518 ensures build tools can install dependencies before attempting to build the project.
+# Official PEP: https://peps.python.org/pep-0518/
+# Guide: https://pip.pypa.io/en/stable/reference/build-system/pyproject-toml/
+
+[build-system]
+# Declares the build system and its dependencies (PEP 518 requirement)
+# Setuptools: The build backend that creates installable Python packages from your code.
+# It handles dependency installation, creates wheel files (.whl), and enables editable installs (pip install -e).
+# PyPI: https://pypi.org/project/setuptools/
+# Docs: https://setuptools.pypa.io/
+# Build System Guide: https://packaging.python.org/en/latest/tutorials/packaging-projects/
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyforge"
+version = "0.1.0"
+description = "Interactive Python project configurator with automated dependency management"
+# Minimum Python version required to run this project
+requires-python = ">=3.11"
+# Runtime dependencies needed when the package is installed (currently none)
+# Install with: pip install -e .
+dependencies = []
+
+[project.optional-dependencies]
+# Optional dependency groups that can be installed with: pip install -e ".[dev]"
+# This "dev" group includes tools for code formatting and linting during development
+dev = [
+    # Black: The uncompromising Python code formatter. Automatically formats code to a consistent style.
+    # PyPI: https://pypi.org/project/black/
+    # Docs: https://black.readthedocs.io/
+    "black==25.11.0",
+
+    # isort: Automatically sorts and organizes Python import statements alphabetically and by type.
+    # PyPI: https://pypi.org/project/isort/
+    # Docs: https://pep8.org/project/isort/
+    "isort==7.0.0",
+
+    # Flake8: Linter that checks Python code for style violations and programming errors (PEP 8 compliance).
+    # PyPI: https://pypi.org/project/flake8/
+    # Docs: https://flake8.pycqa.org/
+    "flake8==7.3.0",
+]
+
+[tool.black]
+# Black configuration: sets maximum characters per line
+line-length = 88
+# Target Python version for Black's output syntax
+target-version = ['py311']
+
+[tool.isort]
+# Use Black-compatible import sorting to avoid conflicts between tools
+profile = "black"
+# Match Black's line length for consistency
+line_length = 88
+# Automatically skip files/directories listed in .gitignore
+skip_gitignore = true

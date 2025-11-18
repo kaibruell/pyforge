@@ -1,0 +1,73 @@
+# Flake8 Configuration
+# Official Documentation:
+# https://flake8.pycqa.org/en/latest/user/configuration.html
+# https://flake8.pycqa.org/en/latest/user/options.html
+# Black Compatibility: https://black.readthedocs.io/en/stable/guides/using_black_with_other_tools.html
+
+[flake8]
+
+### Black Compatibility (ESSENTIAL!)
+# Match Black's line length
+max-line-length = 88
+# E203: whitespace before ':' (not PEP 8 compliant, Black formats differently)
+# W503: line break before binary operator (deprecated warning)
+extend-ignore = E203, W503
+
+### File Handling & Exclusions
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    venv,
+    .eggs,
+    *.egg,
+    .tox,
+    .nox,
+    build,
+    dist
+
+# Add to default exclude list
+extend-exclude = migrations
+
+# File patterns to check
+filename = *.py
+
+### Per-File Ignores
+# Unused imports in __init__.py are OK
+per-file-ignores =
+    __init__.py:F401
+
+### Code Style Rules
+# Match line-length for docstrings
+max-doc-length = 88
+# Spaces per indentation level
+indent-size = 4
+# Don't prefer hanging closing brackets (Black Style)
+hang-closing = False
+
+### Output & Reporting
+# Show total error count
+count = True
+# Show error frequency statistics
+statistics = True
+# Print source code for each error
+show-source = True
+
+### Performance
+# jobs = auto enables parallel processing, so Flake8 checks multiple files simultaneously in separate processes (auto uses as many processes as there are CPU cores) to speed up the linting.
+jobs = auto
+
+### Plugin & Extension Options
+# In Python functions, you can include code examples in the documentation (e.g., """This adds numbers >>> add(2, 3) 5"""), and doctests = True means that Flake8 will also check these example code lines for errors, not just your regular code.
+doctests = True
+
+# McCabe complexity measures how many independent code paths (if/else, loops, etc.) a function can take, and max-complexity = 10 means that Flake8 will issue a warning (C901) if a function has more than 10 branches and should be refactored.
+max-complexity = 10
+
+### Advanced Options
+# noqa comments are special comments in Python code (e.g., import sys # noqa: F401) that instruct Flake8 to ignore specific errors or warnings for that line. # noqa - ignoring all Error Codes by default.
+disable-noqa = False
+
+### Verbosity
+# 0=normal, 1=quiet, 2=very quiet
+quiet = 0
